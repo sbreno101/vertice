@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vértice — Google Ads, Tráfego Pago e Crescimento</title>
+  <meta name="description" content="Especialista em Google Ads e marketing digital. Gestão de tráfego pago, estratégia de marketing e aquisição de clientes para empresas que querem crescer com previsibilidade." />
+  <meta name="theme-color" content="#07080b" />
+  <meta property="og:title" content="Vértice — Google Ads, Tráfego Pago e Crescimento" />
+  <meta property="og:description" content="Transformo cliques em crescimento previsível. Estratégia, mídia paga e dados para escalar a aquisição de clientes." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080b'/%3E%3Cpath d='M8 9l8 15 8-15' fill='none' stroke='%23c8ff4d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cursor personalizado (somente dispositivos com mouse) -->
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"></div><div class="cursor__dot"></div></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- ===================== NAVEGAÇÃO ===================== -->
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="#topo" class="brand" aria-label="Vértice — página inicial">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8l9 17 9-17" /></svg>
+        <span class="brand__name">Vértice</span>
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#metodo">Método</a>
+        <a href="#cases">Cases</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+      <a href="#contato" class="btn btn--small btn--ghost nav__cta" data-magnetic>
+        <span>Agendar diagnóstico</span>
+      </a>
+      <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Menu móvel">
+      <a href="#servicos"><small>01</small>Serviços</a>
+      <a href="#resultados"><small>02</small>Resultados</a>
+      <a href="#metodo"><small>03</small>Método</a>
+      <a href="#cases"><small>04</small>Cases</a>
+      <a href="#sobre"><small>05</small>Sobre</a>
+      <a href="#contato"><small>06</small>Contato</a>
+    </nav>
+  </div>
+
+  <main id="conteudo">
+
+    <!-- ===================== INTRO 3D (animação controlada pelo scroll) ===================== -->
+    <section class="intro" id="topo" aria-label="Apresentação">
+      <div class="intro__sticky">
+        <canvas class="intro__gl" id="intro-gl" aria-hidden="true"></canvas>
+        <div class="intro__shade" aria-hidden="true"></div>
+
+        <!-- Estado 0 — abertura -->
+        <div class="stage stage--0" data-stage="0">
+          <div class="container">
+            <p class="eyebrow hero__eyebrow fade-up">
+              <span class="pulse" aria-hidden="true"></span>
+              Google Ads · Tráfego pago · Growth
+            </p>
+            <h1 class="hero__title">
+              <span class="line"><span>Transformo cliques</span></span>
+              <span class="line"><span>em <em>crescimento</em></span></span>
+              <span class="line"><span>previsível.</span></span>
+            </h1>
+            <div class="hero__bottom fade-up">
+              <p class="hero__lead">
+                Estratégia, gestão de mídia e inteligência de dados para empresas que querem
+                adquirir clientes com eficiência — e escalar com segurança.
+              </p>
+              <div class="hero__actions">
+                <a href="#contato" class="btn btn--primary" data-magnetic>
+                  <span>Agendar diagnóstico gratuito</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </a>
+                <a href="#servicos" class="btn btn--link">Conhecer serviços</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estado 1 — alcance (funil) -->
+        <div class="stage stage--1 stage--right" data-stage="1">
+          <div class="container">
+            <div class="stage__card">
+              <p class="stage__num mono">01 / Alcance</p>
+              <h2 class="stage__title">Atrair as pessoas <em>certas</em>, no momento da intenção.</h2>
+              <p class="stage__text">Milhares de sinais de busca, público e comportamento filtrados até chegar a quem está pronto para comprar.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estado 2 — conversão (dados) -->
+        <div class="stage stage--2" data-stage="2">
+          <div class="container">
+            <div class="stage__card">
+              <p class="stage__num mono">02 / Conversão</p>
+              <h2 class="stage__title">Cada clique vira <em>dado</em>. Cada dado, uma decisão.</h2>
+              <p class="stage__text">Rastreamento confiável e otimização contínua transformam tráfego em resultado mensurável.</p>
+            </div>
+          </div>
+          <div class="intro__panel" aria-hidden="true">
+            <div class="panel" data-hero-tilt>
+              <div class="panel__head">
+                <span class="panel__live"><i></i> Campanhas ativas</span>
+                <span class="mono">90 dias</span>
+              </div>
+              <div class="panel__metrics">
+                <div><span class="mono">ROAS</span><strong>6,4x</strong><em>▲ 212%</em></div>
+                <div><span class="mono">CPA</span><strong>R$ 38</strong><em>▼ 38%</em></div>
+              </div>
+              <svg class="panel__spark" viewBox="0 0 240 70" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="sparkFill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#c8ff4d" stop-opacity=".35" />
+                    <stop offset="1" stop-color="#c8ff4d" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path class="spark-area" d="M0 62 C20 60 30 54 48 56 S80 44 96 46 S128 30 144 34 S176 18 192 20 S224 6 240 4 V70 H0Z" fill="url(#sparkFill)" />
+                <path class="spark-line" d="M0 62 C20 60 30 54 48 56 S80 44 96 46 S128 30 144 34 S176 18 192 20 S224 6 240 4" />
+              </svg>
+              <div class="panel__foot"><span>Search</span><span>PMax</span><span>YouTube</span></div>
+            </div>
+            <div class="chip chip--a"><span class="mono">CTR</span> 9,8%</div>
+            <div class="chip chip--b"><span class="mono">Leads</span> +1.240</div>
+          </div>
+        </div>
+
+        <!-- Estado 3 — escala (montagem final) -->
+        <div class="stage stage--3" data-stage="3">
+          <div class="container">
+            <p class="stage__num mono">03 / Escala</p>
+            <h2 class="stage__title stage__title--xl">Do primeiro clique<br />ao <em>topo</em> do mercado.</h2>
+            <div class="hero__meta">
+              <div><strong data-count="50" data-prefix="R$ " data-suffix="M+">R$ 0M+</strong><span>em mídia gerenciada</span></div>
+              <div><strong data-count="120" data-suffix="+">0+</strong><span>contas otimizadas</span></div>
+              <div><strong data-count="9" data-suffix=" anos">0 anos</strong><span>em performance</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicador de progresso -->
+        <div class="intro__hud" aria-hidden="true">
+          <div class="hud__steps"><span class="is-active">00</span><span>01</span><span>02</span><span>03</span></div>
+          <div class="hud__bar"><i></i></div>
+        </div>
+        <div class="intro__cue" aria-hidden="true"><span class="mono">Role para explorar</span><i></i></div>
+      </div>
+    </section>
+
+    <!-- ===================== MARQUEE ===================== -->
+    <div class="marquee" aria-label="Plataformas e ferramentas">
+      <div class="marquee__track">
+        <ul>
+          <li>Google Search</li><li>Performance Max</li><li>YouTube Ads</li><li>Google Shopping</li>
+          <li>Demand Gen</li><li>Meta Ads</li><li>GA4</li><li>Tag Manager</li><li>Looker Studio</li><li>Merchant Center</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Google Search</li><li>Performance Max</li><li>YouTube Ads</li><li>Google Shopping</li>
+          <li>Demand Gen</li><li>Meta Ads</li><li>GA4</li><li>Tag Manager</li><li>Looker Studio</li><li>Merchant Center</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===================== MANIFESTO ===================== -->
+    <section class="manifesto section" id="manifesto">
+      <div class="container">
+        <p class="eyebrow" data-reveal>(Abordagem)</p>
+        <p class="manifesto__text" data-words>
+          Mídia paga não é sobre gastar mais. É sobre investir cada real onde ele tem mais chance
+          de voltar multiplicado — com estratégia clara, dados confiáveis e testes contínuos que
+          transformam anúncios em um motor de crescimento.
+        </p>
+
+        <!-- Imagens ilustrativas (Unsplash) — substitua por fotos próprias quando tiver -->
+        <div class="manifesto__gallery">
+          <figure class="shot" data-reveal>
+            <div class="shot__media">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70" alt="Notebook exibindo um painel de métricas de campanhas" loading="lazy" decoding="async" width="900" height="1125" data-speed="-0.05" />
+            </div>
+            <figcaption><span class="mono">01 — Dados</span><span>Decisões guiadas por números reais</span></figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <div class="shot__media">
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=70" alt="Equipe planejando a estratégia em um quadro com notas adesivas" loading="lazy" decoding="async" width="900" height="1125" data-speed="-0.07" />
+            </div>
+            <figcaption><span class="mono">02 — Estratégia</span><span>Plano desenhado para o seu negócio</span></figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <div class="shot__media">
+              <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=70" alt="Profissionais trabalhando em computadores em um escritório" loading="lazy" decoding="async" width="900" height="1125" data-speed="-0.05" />
+            </div>
+            <figcaption><span class="mono">03 — Execução</span><span>Otimização contínua, todos os dias</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVIÇOS (limpo / claro) ===================== -->
+    <section class="services sheet sheet--light section" id="servicos">
+      <div class="container services__grid">
+        <div class="services__intro">
+          <div class="sticky">
+            <p class="eyebrow" data-reveal>(01) Serviços</p>
+            <h2 class="h2" data-reveal>Tudo o que conecta <em>investimento</em> a resultado.</h2>
+            <p class="lead" data-reveal>
+              Da estratégia à execução: um ecossistema de aquisição pensado para gerar demanda,
+              converter melhor e crescer com margem.
+            </p>
+            <a href="#contato" class="btn btn--dark" data-magnetic data-reveal>
+              <span>Quero uma proposta</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <ol class="service-list">
+          <li class="service" data-reveal>
+            <button class="service__head" aria-expanded="false">
+              <span class="service__num mono">01</span>
+              <span class="service__title">Gestão de Tráfego Pago</span>
+              <span class="service__icon" aria-hidden="true"></span>
+            </button>
+            <div class="service__body"><div>
+              <p>Planejamento, criação e otimização diária de campanhas em Google, YouTube e Meta. Distribuição de verba orientada por dados para maximizar retorno — não cliques.</p>
+              <ul class="tags"><li>Search</li><li>Display</li><li>YouTube</li><li>Meta Ads</li><li>Remarketing</li></ul>
+            </div></div>
+          </li>
+          <li class="service" data-reveal>
+            <button class="service__head" aria-expanded="false">
+              <span class="service__num mono">02</span>
+              <span class="service__title">Google Ads Avançado</span>
+              <span class="service__icon" aria-hidden="true"></span>
+            </button>
+            <div class="service__body"><div>
+              <p>Contas estruturadas por intenção de compra, lances inteligentes calibrados com sinais de conversão reais e Performance Max sob controle — com feed, públicos e criativos trabalhando juntos.</p>
+              <ul class="tags"><li>Performance Max</li><li>Shopping</li><li>Demand Gen</li><li>Conversões otimizadas</li></ul>
+            </div></div>
+          </li>
+          <li class="service" data-reveal>
+            <button class="service__head" aria-expanded="false">
+              <span class="service__num mono">03</span>
+              <span class="service__title">Estratégia de Marketing</span>
+              <span class="service__icon" aria-hidden="true"></span>
+            </button>
+            <div class="service__body"><div>
+              <p>Posicionamento, oferta, funil e plano de mídia alinhados às metas do negócio. Você sabe quanto investir, onde investir e o que esperar de cada etapa.</p>
+              <ul class="tags"><li>Planejamento de mídia</li><li>Funil</li><li>Oferta</li><li>Concorrência</li></ul>
+            </div></div>
+          </li>
+          <li class="service" data-reveal>
+            <button class="service__head" aria-expanded="false">
+              <span class="service__num mono">04</span>
+              <span class="service__title">Aquisição de Clientes</span>
+              <span class="service__icon" aria-hidden="true"></span>
+            </button>
+            <div class="service__body"><div>
+              <p>Funis de captação completos: landing pages de alta conversão, rastreamento confiável (GA4, GTM, conversões offline) e integração com CRM para medir o que realmente vira venda.</p>
+              <ul class="tags"><li>Landing pages</li><li>CRO</li><li>GA4 + GTM</li><li>CRM</li></ul>
+            </div></div>
+          </li>
+          <li class="service" data-reveal>
+            <button class="service__head" aria-expanded="false">
+              <span class="service__num mono">05</span>
+              <span class="service__title">Crescimento Empresarial</span>
+              <span class="service__icon" aria-hidden="true"></span>
+            </button>
+            <div class="service__body"><div>
+              <p>Modelagem de CAC, LTV e payback para escalar com segurança. Dashboards executivos e rituais de análise que transformam mídia em decisão estratégica.</p>
+              <ul class="tags"><li>CAC &amp; LTV</li><li>Forecast</li><li>Dashboards</li><li>Escala</li></ul>
+            </div></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTADOS (impacto) ===================== -->
+    <section class="results section" id="resultados">
+      <div class="results__glow" aria-hidden="true" data-speed="-0.15"></div>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>(02) Resultados</p>
+          <h2 class="h2" data-reveal>Crescimento que aparece<br />no <em>caixa</em>, não só no relatório.</h2>
+        </div>
+
+        <!-- Gráfico gerado por assets/js/chart.js a partir dos dados (ilustrativos) definidos lá -->
+        <div class="chart" id="growth-chart" data-reveal>
+          <div class="chart__head">
+            <div class="chart__title">
+              <p class="mono chart__kicker"><span class="pulse" aria-hidden="true"></span> Exemplo ilustrativo · E-commerce · 12 meses</p>
+              <p class="chart__big" aria-live="off">
+                <span data-chart="rev">R$ 120 mil</span>
+                <small>receita no <span data-chart="month">mês 1</span></small>
+              </p>
+            </div>
+            <dl class="chart__kpis">
+              <div><dt>ROAS</dt><dd data-chart="roas">2,0x</dd></div>
+              <div><dt>Investimento</dt><dd data-chart="inv">R$ 60 mil</dd></div>
+              <div><dt>vs. mês 1</dt><dd data-chart="growth">+0%</dd></div>
+            </dl>
+          </div>
+
+          <div class="chart__legend">
+            <span><i class="l-rev"></i>Receita atribuída</span>
+            <span><i class="l-inv"></i>Investimento em mídia</span>
+            <span><i class="l-gap"></i>Retorno sobre o investimento</span>
+          </div>
+
+          <div class="chart__plot">
+            <div class="chart__yaxis mono" aria-hidden="true"></div>
+            <div class="chart__canvas">
+              <svg class="chart__svg" viewBox="0 0 1000 300" preserveAspectRatio="none" role="img"
+                aria-label="Gráfico ilustrativo de 12 meses: a receita atribuída cresce de R$ 120 mil para R$ 1,1 milhão por mês enquanto o investimento em mídia vai de R$ 60 mil para R$ 172 mil; o ROAS sobe de 2,0x para 6,4x.">
+                <defs>
+                  <clipPath id="chartClip"><rect id="chartClipRect" x="-10" y="-20" width="0" height="340" /></clipPath>
+                  <linearGradient id="gapFill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#c8ff4d" stop-opacity=".26" />
+                    <stop offset="1" stop-color="#c8ff4d" stop-opacity=".02" />
+                  </linearGradient>
+                  <linearGradient id="invFill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#8b919d" stop-opacity=".12" />
+                    <stop offset="1" stop-color="#8b919d" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <g class="chart__grid"></g>
+                <g clip-path="url(#chartClip)">
+                  <path class="chart__inv-area" fill="url(#invFill)" />
+                  <path class="chart__gap" fill="url(#gapFill)" />
+                  <path class="chart__inv" />
+                  <path class="chart__rev" />
+                </g>
+              </svg>
+              <div class="chart__marks" aria-hidden="true"></div>
+              <div class="chart__guide" aria-hidden="true"></div>
+              <span class="chart__pt" aria-hidden="true"></span>
+              <span class="chart__dot" aria-hidden="true"></span>
+              <div class="chart__tip" aria-hidden="true">
+                <span class="mono" data-tip="month">Mês 1</span>
+                <div><i class="l-rev"></i>Receita <b data-tip="rev">—</b></div>
+                <div><i class="l-inv"></i>Mídia <b data-tip="inv">—</b></div>
+                <div class="chart__tip-roas">ROAS <b data-tip="roas">—</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="chart__axis mono" aria-hidden="true"></div>
+        </div>
+
+        <div class="stats">
+          <article class="stat" data-reveal>
+            <div class="stat__top"><span class="mono">01 · ROAS</span><span class="stat__tag">E-commerce</span></div>
+            <strong><span data-count="6.4" data-decimals="1">0</span><small>x</small></strong>
+            <p>ROAS médio nas contas de e-commerce</p>
+            <div class="stat__bars" data-bars="2,2.4,2.9,3.3,3.9,4.6,5.2,5.8,6.4" aria-hidden="true"></div>
+          </article>
+          <article class="stat" data-reveal>
+            <div class="stat__top"><span class="mono">02 · CPA</span><span class="stat__tag">Custo ↓</span></div>
+            <strong><small>−</small><span data-count="38">0</span><small>%</small></strong>
+            <p>Redução média no custo por aquisição</p>
+            <div class="stat__bars stat__bars--down" data-bars="100,95,90,84,78,73,68,64,62" aria-hidden="true"></div>
+          </article>
+          <article class="stat" data-reveal>
+            <div class="stat__top"><span class="mono">03 · Leads</span><span class="stat__tag">6 meses</span></div>
+            <strong><small>+</small><span data-count="212">0</span><small>%</small></strong>
+            <p>Leads qualificados em 6 meses</p>
+            <div class="stat__bars" data-bars="100,112,130,155,190,228,262,290,312" aria-hidden="true"></div>
+          </article>
+          <article class="stat" data-reveal>
+            <div class="stat__top"><span class="mono">04 · Retenção</span><span class="stat__tag">Clientes</span></div>
+            <strong><span data-count="94">0</span><small>%</small></strong>
+            <p>Clientes que renovam após o 1º ciclo</p>
+            <div class="stat__ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" /><circle class="stat__ring-fill" cx="60" cy="60" r="52" pathLength="100" style="--v: 94" /></svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MÉTODO (limpo) ===================== -->
+    <section class="method section" id="metodo">
+      <div class="container method__grid">
+        <div class="method__aside">
+          <div class="sticky">
+            <p class="eyebrow" data-reveal>(03) Método</p>
+            <h2 class="h2" data-reveal>Um processo claro, do diagnóstico à <em>escala</em>.</h2>
+            <div class="method__counter" aria-hidden="true">
+              <span class="method__current mono">01</span><span class="mono">/ 04</span>
+            </div>
+            <div class="method__bar" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li class="step" data-step="01">
+            <span class="step__num mono">01 — Semana 1</span>
+            <h3>Diagnóstico</h3>
+            <p>Auditoria completa da conta, do rastreamento e do funil. Entendo o negócio, as margens e a concorrência para definir onde está o maior potencial de ganho.</p>
+            <ul><li>Auditoria de conta e tracking</li><li>Benchmark de concorrentes</li><li>Metas de CAC e ROAS</li></ul>
+          </li>
+          <li class="step" data-step="02">
+            <span class="step__num mono">02 — Semanas 2 e 3</span>
+            <h3>Arquitetura</h3>
+            <p>Estrutura de campanhas, mensuração confiável e criativos alinhados à intenção de busca. A base certa para que o algoritmo trabalhe a seu favor.</p>
+            <ul><li>Estrutura de campanhas</li><li>GA4, GTM e conversões offline</li><li>Landing pages e criativos</li></ul>
+          </li>
+          <li class="step" data-step="03">
+            <span class="step__num mono">03 — Contínuo</span>
+            <h3>Execução &amp; Otimização</h3>
+            <p>Gestão diária, testes A/B estruturados e otimização de lances, termos e públicos. Relatórios objetivos, sem métricas de vaidade.</p>
+            <ul><li>Rotina de otimização</li><li>Testes de criativo e oferta</li><li>Reports quinzenais</li></ul>
+          </li>
+          <li class="step" data-step="04">
+            <span class="step__num mono">04 — A partir do 3º mês</span>
+            <h3>Escala</h3>
+            <p>Com eficiência comprovada, expandimos verba, canais e mercados com previsibilidade — protegendo a margem enquanto o volume cresce.</p>
+            <ul><li>Expansão de canais</li><li>Forecast de investimento</li><li>Novos mercados</li></ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== CASES (impacto / profundidade) ===================== -->
+    <section class="cases section" id="cases">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal>(04) Cases</p>
+            <h2 class="h2" data-reveal>Resultados reais em<br /><em>mercados</em> diferentes.</h2>
+          </div>
+          <p class="lead" data-reveal>Cada negócio tem sua própria matemática. A estratégia muda — o compromisso com o resultado, não.</p>
+        </div>
+
+        <div class="case-grid">
+          <article class="case" data-tilt data-reveal>
+            <div class="case__visual case__visual--a" aria-hidden="true"><img class="case__img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy" decoding="async" /><span></span><span></span><span></span></div>
+            <div class="case__body">
+              <p class="mono case__tag">E-commerce · Moda</p>
+              <h3>De ROAS 2,1x para <em>7,3x</em> em 8 meses</h3>
+              <p>Reestruturação do Shopping e da Performance Max com segmentação de feed por margem.</p>
+              <dl class="case__kpis">
+                <div><dt>Receita</dt><dd>+284%</dd></div>
+                <div><dt>ROAS</dt><dd>7,3x</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case" data-tilt data-reveal>
+            <div class="case__visual case__visual--b" aria-hidden="true"><img class="case__img" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy" decoding="async" /><span></span><span></span><span></span></div>
+            <div class="case__body">
+              <p class="mono case__tag">Saúde · Clínicas</p>
+              <h3>Agenda cheia com <em>−54%</em> no custo por lead</h3>
+              <p>Campanhas locais por especialidade, landing pages dedicadas e conversões via WhatsApp rastreadas.</p>
+              <dl class="case__kpis">
+                <div><dt>CPL</dt><dd>−54%</dd></div>
+                <div><dt>Agendamentos</dt><dd>+3,1x</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case" data-tilt data-reveal>
+            <div class="case__visual case__visual--c" aria-hidden="true"><img class="case__img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy" decoding="async" /><span></span><span></span><span></span></div>
+            <div class="case__body">
+              <p class="mono case__tag">SaaS · B2B</p>
+              <h3><em>+180%</em> em oportunidades qualificadas</h3>
+              <p>Integração com CRM e importação de conversões offline para o algoritmo otimizar por receita.</p>
+              <dl class="case__kpis">
+                <div><dt>SQLs</dt><dd>+180%</dd></div>
+                <div><dt>CAC</dt><dd>−41%</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE (limpo / claro) ===================== -->
+    <section class="about sheet sheet--light section" id="sobre">
+      <div class="container about__grid">
+        <div class="about__media" data-reveal>
+          <!-- Imagem ilustrativa (Unsplash) — substitua por uma foto sua: assets/img/retrato.jpg -->
+          <div class="portrait" data-speed="0.06">
+            <img class="portrait__img" src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=900&h=1125&q=70" alt="Notebook iluminado em ambiente escuro" loading="lazy" decoding="async" width="900" height="1125" />
+            <div class="portrait__inner">
+              <span class="portrait__caption mono">Especialista em performance</span>
+            </div>
+          </div>
+          <div class="badge-float mono" data-speed="-0.08">
+            <strong>9+</strong> anos<br />gerenciando mídia
+          </div>
+        </div>
+
+        <div class="about__content">
+          <p class="eyebrow" data-reveal>(05) Sobre</p>
+          <h2 class="h2" data-reveal>Estratégia de negócio com <em>precisão</em> de engenharia.</h2>
+          <p class="lead" data-reveal>
+            Sou especialista em Google Ads e marketing de performance. Há quase uma década ajudo empresas
+            de diferentes portes a transformar mídia paga em um canal previsível de aquisição de clientes.
+          </p>
+          <p data-reveal>
+            Meu trabalho combina visão de negócio, rigor analítico e criatividade. Nada de fórmulas prontas:
+            cada conta recebe uma estratégia desenhada a partir dos números da empresa — margem, ticket, ciclo
+            de venda e capacidade de atendimento.
+          </p>
+          <ul class="principles" data-reveal>
+            <li><span class="mono">→</span> Atendimento direto, sem intermediários</li>
+            <li><span class="mono">→</span> Transparência total de dados e investimento</li>
+            <li><span class="mono">→</span> Decisões guiadas por receita, não por cliques</li>
+          </ul>
+          <ul class="tags tags--dark" data-reveal>
+            <li>Google Ads Search</li><li>Performance Max</li><li>Shopping</li><li>YouTube</li><li>GA4</li><li>Meta Ads</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="container faq" id="faq">
+        <div class="faq__head">
+          <p class="eyebrow" data-reveal>(06) Perguntas frequentes</p>
+          <h2 class="h3" data-reveal>Antes de começarmos</h2>
+        </div>
+        <div class="faq__list">
+          <details data-reveal>
+            <summary>Qual o investimento mínimo em mídia?<span aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Recomendo a partir de R$ 3.000/mês em mídia para que o algoritmo tenha dados suficientes para aprender. No diagnóstico, calculamos o valor ideal para a sua meta e o seu mercado.</p></div>
+          </details>
+          <details data-reveal>
+            <summary>Em quanto tempo vejo resultados?<span aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Os primeiros sinais aparecem entre 2 e 4 semanas. A fase de otimização consistente costuma acontecer entre o 2º e o 3º mês, quando começamos a planejar a escala.</p></div>
+          </details>
+          <details data-reveal>
+            <summary>Existe fidelidade ou contrato longo?<span aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Não. Trabalho com ciclos mensais e aviso prévio de 30 dias. A permanência vem dos resultados, não de cláusulas.</p></div>
+          </details>
+          <details data-reveal>
+            <summary>A verba de mídia é paga a você?<span aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Não. O investimento em anúncios é pago diretamente ao Google (ou à plataforma), na conta da sua empresa. Você mantém a propriedade total das contas e dos dados.</p></div>
+          </details>
+          <details data-reveal>
+            <summary>Quais segmentos você atende?<span aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>E-commerce, serviços locais, saúde, educação, SaaS e B2B. O ponto em comum é ter um produto validado e vontade de crescer com método.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA + CONTATO (impacto) ===================== -->
+    <section class="contact section" id="contato">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="container contact__grid">
+        <div class="contact__intro">
+          <p class="eyebrow" data-reveal>(07) Contato</p>
+          <h2 class="display" data-reveal>Vamos fazer sua<br />empresa <em>crescer?</em></h2>
+          <p class="lead" data-reveal>
+            Agende um diagnóstico gratuito de 30 minutos. Você sai da conversa com um plano claro
+            de oportunidades — mesmo que decida não seguir comigo.
+          </p>
+          <div class="contact__direct" data-reveal>
+            <!-- Substitua pelo seu número e e-mail reais -->
+            <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="contact__link" data-magnetic>
+              <span class="mono">WhatsApp</span> (00) 00000-0000
+            </a>
+            <a href="mailto:contato@seudominio.com.br" class="contact__link" data-magnetic>
+              <span class="mono">E-mail</span> contato@seudominio.com.br
+            </a>
+          </div>
+        </div>
+
+        <form class="form" id="contact-form" novalidate data-reveal>
+          <div class="form__row">
+            <label class="field">
+              <input type="text" name="nome" placeholder=" " required autocomplete="name" />
+              <span>Seu nome</span>
+            </label>
+            <label class="field">
+              <input type="text" name="empresa" placeholder=" " autocomplete="organization" />
+              <span>Empresa</span>
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field">
+              <input type="email" name="email" placeholder=" " required autocomplete="email" />
+              <span>E-mail</span>
+            </label>
+            <label class="field">
+              <input type="tel" name="whatsapp" placeholder=" " autocomplete="tel" />
+              <span>WhatsApp</span>
+            </label>
+          </div>
+          <fieldset class="budget">
+            <legend>Investimento mensal em mídia</legend>
+            <div class="budget__options">
+              <label><input type="radio" name="investimento" value="ate-5k" /><span>Até R$ 5 mil</span></label>
+              <label><input type="radio" name="investimento" value="5-20k" checked /><span>R$ 5–20 mil</span></label>
+              <label><input type="radio" name="investimento" value="20-50k" /><span>R$ 20–50 mil</span></label>
+              <label><input type="radio" name="investimento" value="50k+" /><span>+ R$ 50 mil</span></label>
+            </div>
+          </fieldset>
+          <label class="field field--area">
+            <textarea name="mensagem" rows="3" placeholder=" "></textarea>
+            <span>Conte um pouco sobre seu objetivo</span>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block" data-magnetic>
+            <span>Solicitar diagnóstico</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__big" aria-hidden="true">Vértice<span>.</span></div>
+      <div class="footer__row">
+        <p>© <span id="year">2026</span> Vértice Performance. Todos os direitos reservados.</p>
+        <nav aria-label="Rodapé">
+          <a href="#servicos">Serviços</a>
+          <a href="#metodo">Método</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+        <a href="#topo" class="mono back-top">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/chart.js" defer></script>
+  <script type="module" src="assets/js/intro3d.js"></script>
+</body>
+</html>

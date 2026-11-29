@@ -1,0 +1,15 @@
+# Configurações locais do editor / Claude
+.claude/
+.vscode/
+.idea/
+
+# Vercel
+.vercel/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependências (caso use npx serve, etc.)
+node_modules/
