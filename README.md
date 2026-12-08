@@ -14,16 +14,16 @@ Uma abertura em 3D que se monta conforme o scroll, interações com o mouse e se
 
 <br />
 
-![HTML5](https://img.shields.io/badge/HTML5-0b0d12?style=for-the-badge&logo=html5&logoColor=c8ff4d)
-![CSS3](https://img.shields.io/badge/CSS3-0b0d12?style=for-the-badge&logo=css&logoColor=c8ff4d)
-![JavaScript](https://img.shields.io/badge/JavaScript-0b0d12?style=for-the-badge&logo=javascript&logoColor=c8ff4d)
-![Three.js](https://img.shields.io/badge/Three.js-0b0d12?style=for-the-badge&logo=threedotjs&logoColor=c8ff4d)
-![Vercel](https://img.shields.io/badge/Vercel-0b0d12?style=for-the-badge&logo=vercel&logoColor=c8ff4d)
+![HTML5](docs/badges/html5.svg)
+![CSS3](docs/badges/css3.svg)
+![JavaScript](docs/badges/javascript.svg)
+![Three.js](docs/badges/threejs.svg)
+![Vercel](docs/badges/vercel.svg)
 
-![Sem build](https://img.shields.io/badge/build-nenhum-c8ff4d?style=flat-square&labelColor=10131a)
-![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-0-c8ff4d?style=flat-square&labelColor=10131a)
-![Responsivo](https://img.shields.io/badge/responsivo-desktop%20%C2%B7%20tablet%20%C2%B7%20mobile-c8ff4d?style=flat-square&labelColor=10131a)
-![Acessível](https://img.shields.io/badge/reduced--motion-suportado-c8ff4d?style=flat-square&labelColor=10131a)
+![Sem build](docs/badges/sem-build.svg)
+![Sem dependências](docs/badges/sem-dependencias.svg)
+![Responsivo](docs/badges/responsivo.svg)
+![Acessível](docs/badges/reduced-motion.svg)
 
 <br />
 
@@ -159,11 +159,11 @@ A primeira seção fica fixa na tela. Conforme o usuário rola, um objeto feito 
 
 | Cor | Hex | Uso |
 |---|---|---|
-| ![](https://img.shields.io/badge/-%20%20%20%20-07080b?style=flat-square) | `#07080b` | Fundo principal |
-| ![](https://img.shields.io/badge/-%20%20%20%20-c8ff4d?style=flat-square) | `#c8ff4d` | Destaque (lima) |
-| ![](https://img.shields.io/badge/-%20%20%20%20-5ee6d8?style=flat-square) | `#5ee6d8` | Ciano (partículas e detalhes) |
-| ![](https://img.shields.io/badge/-%20%20%20%20-7a6bff?style=flat-square) | `#7a6bff` | Violeta (profundidade) |
-| ![](https://img.shields.io/badge/-%20%20%20%20-f0f0eb?style=flat-square) | `#f0f0eb` | Papel (seções claras) |
+| ![Amostra da cor 07080b](docs/palette/07080b.svg) | `#07080b` | Fundo principal |
+| ![Amostra da cor c8ff4d](docs/palette/c8ff4d.svg) | `#c8ff4d` | Destaque (lima) |
+| ![Amostra da cor 5ee6d8](docs/palette/5ee6d8.svg) | `#5ee6d8` | Ciano (partículas e detalhes) |
+| ![Amostra da cor 7a6bff](docs/palette/7a6bff.svg) | `#7a6bff` | Violeta (profundidade) |
+| ![Amostra da cor f0f0eb](docs/palette/f0f0eb.svg) | `#f0f0eb` | Papel (seções claras) |
 
 **Fontes:** [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) para títulos e texto, [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) para as palavras em *itálico* e [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) para rótulos e números.
 
