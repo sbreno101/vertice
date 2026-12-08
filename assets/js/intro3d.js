@@ -175,14 +175,40 @@ function init() {
     return out;
   }
 
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.BufferAttribute(shapeSphere(), 3));
-  geo.setAttribute("aPos1", new THREE.BufferAttribute(shapeFunnel(), 3));
-  geo.setAttribute("aPos2", new THREE.BufferAttribute(shapeBars(), 3));
-  geo.setAttribute("aPos3", new THREE.BufferAttribute(shapeChevrons(), 3));
+  const pos0 = shapeSphere(), pos1 = shapeFunnel(), pos2 = shapeBars(), pos3 = shapeChevrons();
   const rnd = new Float32Array(N * 3);
   for (let i = 0; i < N * 3; i++) rnd[i] = rand();
+  // Embaralha a ordem das partículas (a mesma troca em todos os atributos):
+  // cada partícula continua indo do mesmo ponto da esfera ao mesmo ponto do
+  // funil etc., então o visual não muda. Mas, se a qualidade adaptativa
+  // desenhar só o começo da lista, as partículas removidas ficam espalhadas
+  // pelo objeto inteiro em vez de faltar um pedaço da esfera.
+  shuffleTogether([pos0, pos1, pos2, pos3, rnd], N);
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos0, 3));
+  geo.setAttribute("aPos1", new THREE.BufferAttribute(pos1, 3));
+  geo.setAttribute("aPos2", new THREE.BufferAttribute(pos2, 3));
+  geo.setAttribute("aPos3", new THREE.BufferAttribute(pos3, 3));
   geo.setAttribute("aRand", new THREE.BufferAttribute(rnd, 3));
+
+  function shuffleTogether(arrays, n) {
+    let s = 9001; // semente própria: não altera a sequência de rand() usada nas formas
+    const r = () => {
+      s = (s + 0x6d2b79f5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      for (const a of arrays) {
+        for (let k = 0; k < 3; k++) {
+          const tmp = a[i * 3 + k]; a[i * 3 + k] = a[j * 3 + k]; a[j * 3 + k] = tmp;
+        }
+      }
+    }
+  }
 
   const uniforms = {
     uStage: { value: 0 },
@@ -191,6 +217,7 @@ function init() {
     uPR: { value: renderer.getPixelRatio() },
     uMouse: { value: new THREE.Vector2(0, 0) },
     uPush: { value: 0 },
+    uBoost: { value: 1 }, // compensa o brilho quando há menos partículas
     uAspect: { value: 1 },
     uColA: { value: [new THREE.Color(0.36, 0.9, 0.85), new THREE.Color(0.78, 1.0, 0.3), new THREE.Color(0.78, 1.0, 0.3), new THREE.Color(0.78, 1.0, 0.3)] },
     uColB: { value: [new THREE.Color(0.5, 0.44, 1.0), new THREE.Color(0.36, 0.9, 0.85), new THREE.Color(0.85, 0.92, 1.0), new THREE.Color(0.96, 1.0, 0.82)] },
@@ -209,6 +236,7 @@ function init() {
       uniform float uStage, uTime, uSize, uPR, uAspect;
       uniform vec2 uMouse;
       uniform float uPush;
+      uniform float uBoost;
       uniform vec3 uColA[4];
       uniform vec3 uColB[4];
       varying vec3 vColor;
@@ -264,7 +292,7 @@ function init() {
 
         vColor = pickCol(i0, aRand.y) * (1.0 - fp) + pickCol(i0 + 1, aRand.y) * fp;
         vColor += vec3(0.25, 0.3, 0.1) * push;
-        vAlpha = (0.38 + 0.5 * aRand.z) * (1.0 + burst * 0.35);
+        vAlpha = (0.38 + 0.5 * aRand.z) * (1.0 + burst * 0.35) * uBoost;
       }
     `,
     fragmentShader: /* glsl */ `
@@ -378,6 +406,52 @@ function init() {
   resize();
   window.addEventListener("resize", resize);
 
+  /* ---------- Qualidade adaptativa ----------
+     Mede o tempo médio dos quadros em janelas de ~1 s. Se o PC não passa de
+     ~45 fps por duas janelas seguidas, desce um nível: primeiro a resolução
+     do canvas, depois a quantidade de partículas. Só desce, nunca sobe
+     (evita ficar alternando). Em PCs que aguentam, nada muda.
+     Abra o site com ?debug no endereço para ver as mudanças no console. */
+  const debug = new URLSearchParams(location.search).has("debug");
+  const maxPR = renderer.getPixelRatio();
+  const LEVELS = [
+    { pr: maxPR, frac: 1 },
+    { pr: Math.min(maxPR, 1.25), frac: 1 },
+    { pr: Math.min(maxPR, 1), frac: 1 },
+    { pr: Math.min(maxPR, 1), frac: 0.65 },
+    { pr: Math.min(maxPR, 1), frac: 0.4 },
+  ].filter((l, i, all) => i === 0 || l.pr !== all[i - 1].pr || l.frac !== all[i - 1].frac);
+  const quality = { level: 0, warm: 0, sum: 0, n: 0, bad: 0 };
+
+  function applyQuality(level) {
+    const q = LEVELS[level];
+    renderer.setPixelRatio(q.pr);
+    uniforms.uPR.value = q.pr;
+    resize();
+    geo.setDrawRange(0, Math.round(N * q.frac));
+    dustGeo.setDrawRange(0, Math.round(DUST * q.frac));
+    uniforms.uBoost.value = Math.sqrt(1 / q.frac);
+    if (debug) console.info(`[intro3d] qualidade ${level}/${LEVELS.length - 1}: resolução ${q.pr}x, ${Math.round(q.frac * 100)}% das partículas`);
+  }
+
+  function trackQuality(dt) {
+    if (quality.level >= LEVELS.length - 1) return; // já está no mínimo
+    if (dt > 0.25) return; // engasgo isolado (troca de aba, coleta de lixo): ignora
+    quality.warm += dt;
+    if (quality.warm < 1.5) return; // ignora o início, quando os shaders ainda compilam
+    quality.sum += dt; quality.n++;
+    if (quality.sum < 1) return;
+    const avg = quality.sum / quality.n;
+    quality.sum = quality.n = 0;
+    if (debug) console.info(`[intro3d] média ${(1 / avg).toFixed(0)} fps no nível ${quality.level}`);
+    quality.bad = avg > 1 / 45 ? quality.bad + 1 : 0;
+    if (quality.bad >= 2) {
+      quality.bad = 0;
+      quality.warm = 1; // espera ~0,5 s o novo nível estabilizar antes de medir de novo
+      applyQuality(++quality.level);
+    }
+  }
+
   /* ---------- Loop (só roda com a seção visível) ---------- */
   let current = stageFromScroll().s;
   let visible = true, running = false;
@@ -426,6 +500,7 @@ function init() {
     uniforms.uPush.value = mouse.push;
 
     renderer.render(scene, camera);
+    trackQuality(dt);
     if (!canvas.classList.contains("is-ready")) canvas.classList.add("is-ready");
     requestAnimationFrame(frame);
   }
