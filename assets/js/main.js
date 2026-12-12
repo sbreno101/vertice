@@ -286,8 +286,11 @@
       var o = clamp(1 - Math.abs(d) * 2.4, 0, 1);
       el.style.setProperty("--o", o.toFixed(3));
       el.style.setProperty("--y", (reduceMotion ? 0 : -d * 70).toFixed(1) + "px");
-      el.classList.toggle("is-active", o > 0.5);
-      el.setAttribute("aria-hidden", o > 0.5 ? "false" : "true");
+      var visible = o > 0.5;
+      el.classList.toggle("is-active", visible);
+      // inert tira a etapa invisível do Tab e dos leitores de tela;
+      // só mexe no atributo quando o estado muda, não a cada quadro
+      if (el.hasAttribute("inert") === visible) el.toggleAttribute("inert", !visible);
     });
     var active = Math.round(s);
     hudSteps.forEach(function (h, k) { h.classList.toggle("is-active", k === active); });
