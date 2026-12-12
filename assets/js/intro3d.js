@@ -11,13 +11,42 @@ const canvas = document.getElementById("intro-gl");
 const section = document.querySelector(".intro");
 if (canvas && section) init();
 
+/* Testa num canvas descartável se o WebGL roda na GPU. Com
+   failIfMajorPerformanceCaveat, o navegador recusa o contexto quando só
+   conseguiria renderizar por software. Testar antes evita o erro que o
+   Three.js escreveria no console ao falhar. */
+function hasFastWebGL() {
+  const probe = document.createElement("canvas");
+  const opts = { failIfMajorPerformanceCaveat: true };
+  const gl = probe.getContext("webgl2", opts) || probe.getContext("webgl", opts);
+  if (!gl) return false;
+  // segunda checagem: alguns ambientes (máquinas virtuais, flags do navegador)
+  // usam um renderizador por software sem avisar pela opção acima
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+  gl.getExtension("WEBGL_lose_context")?.loseContext(); // libera o contexto de teste
+  return !/swiftshader|llvmpipe|softpipe|basic render|software/i.test(name);
+}
+
 function init() {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lowPower = matchMedia("(max-width: 720px)").matches;
+  const debug = new URLSearchParams(location.search).has("debug");
+
+  // Sem aceleração de GPU (driver bloqueado ou aceleração de hardware desligada),
+  // o navegador desenha o WebGL no processador e a página inteira trava.
+  // Nesse caso o 3D nem começa: o fundo em gradiente do CSS continua visível.
+  if (!hasFastWebGL()) {
+    if (debug) console.info("[intro3d] sem aceleração de GPU: 3D desativado, usando o fundo em CSS");
+    return;
+  }
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({
+      canvas, antialias: false, alpha: true, powerPreference: "high-performance",
+      failIfMajorPerformanceCaveat: true,
+    });
   } catch (e) {
     return; // sem WebGL: o fundo em gradiente CSS continua visível
   }
@@ -412,7 +441,6 @@ function init() {
      do canvas, depois a quantidade de partículas. Só desce, nunca sobe
      (evita ficar alternando). Em PCs que aguentam, nada muda.
      Abra o site com ?debug no endereço para ver as mudanças no console. */
-  const debug = new URLSearchParams(location.search).has("debug");
   const maxPR = renderer.getPixelRatio();
   const LEVELS = [
     { pr: maxPR, frac: 1 },
